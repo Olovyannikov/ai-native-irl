@@ -1,27 +1,27 @@
 import { defineMermaidSetup } from '@slidev/types'
 
-// Цвета диаграмм под палитру HolyJS
+// Цвета диаграмм под палитру Moscow DrinkUp
 export default defineMermaidSetup(() => {
   return {
     theme: 'base',
     themeVariables: {
-      background: '#010a12',
+      background: '#171717',
       textColor: '#fafafa',
       fontFamily: 'Lexend Deca, ui-sans-serif, sans-serif',
       fontSize: '15px',
 
-      primaryColor: '#0d1620',
-      primaryBorderColor: '#f644d1',
+      primaryColor: '#232323',
+      primaryBorderColor: '#ff9f2e',
       primaryTextColor: '#fafafa',
-      secondaryColor: '#0d1620',
-      secondaryBorderColor: '#00e2fd',
+      secondaryColor: '#232323',
+      secondaryBorderColor: '#38e1ff',
       secondaryTextColor: '#fafafa',
-      tertiaryColor: '#0d1620',
-      tertiaryBorderColor: '#ff5e29',
+      tertiaryColor: '#232323',
+      tertiaryBorderColor: '#ff6159',
       tertiaryTextColor: '#fafafa',
 
-      lineColor: '#f644d1',
-      edgeLabelBackground: '#010a12',
+      lineColor: '#ff9f2e',
+      edgeLabelBackground: '#171717',
     },
   }
 })

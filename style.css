@@ -1,108 +1,227 @@
-/* === Палитра HolyJS ===
-   Брендовый малиновый #f644d1 и фон #010a12 взяты с holyjs.ru.
-   Циан — холодный контрапункт, оранжевый — «тёплое человеческое» и риск.
-   Светлая тема использует затемнённые варианты: чистый #f644d1 на белом
-   даёт ~3:1 и годится только для крупных заголовков. */
+/* === Moscow DrinkUp · «опись изъятого» ===
+   Бренд: оранжевый #ff9f2e на почти-чёрном #171717 (логотип клуба).
+
+   Система держится на одном правиле: оранжевый не подсвечивает слова.
+   Он окрашивает ровно две вещи — опись отданного внизу слайда и голые
+   цифры. Всё остальное белое или серое. Поэтому взгляд всегда знает,
+   куда смотреть, и слайд не превращается в ёлку.
+
+   Тема прибита в dark (colorSchema: dark): показываем с проектора,
+   часто с чужой машины, где auto даёт непредсказуемый результат. */
+
 :root {
-  --slidev-theme-primary: #f644d1;
+  --ink: #171717;
+  --paper: #ffffff;
+  --mute: #8b8b8b;
+  --dim: #5a5a5a;
+  --brand: #ff9f2e;
 
-  /* акценты — светлая тема (затемнены до читаемого контраста на белом) */
-  --irl-accent: #b00098;   /* брендовый малиновый */
-  --irl-cool: #007a8f;     /* холодный, «машинное» */
-  --irl-warm: #c73a00;     /* тёплое человеческое и «осторожно» */
-  --irl-warn: #8a6d00;     /* предупреждение */
-
-  --irl-bg: #ffffff;
-  --irl-fg: #18181b;
-  --irl-heading: #010a12;
-  --irl-link: #b00098;
-  --irl-muted: #5b6472;
-  --irl-ui: #18181b;
+  --slidev-theme-primary: var(--brand);
+  --slidev-theme-background: var(--ink);
+  color-scheme: dark;
 }
 
-/* --- Тёмная тема: фон HolyJS, акценты в полную яркость --- */
-html.dark {
-  --irl-accent: #f644d1;
-  --irl-cool: #00e2fd;
-  --irl-warm: #ff5e29;
-  --irl-warn: #fecf16;
-
-  --irl-bg: #010a12;
-  --irl-fg: #ffffff;
-  --irl-heading: #ffffff;
-  --irl-link: #f644d1;
-  --irl-muted: #8b94a3;
-  --irl-ui: #ffffff;
+html,
+body,
+#slide-container,
+.slidev-page,
+.slidev-slide-container {
+  background-color: var(--ink);
 }
 
 .slidev-layout {
-  background-color: var(--irl-bg);
-  color: var(--irl-fg);
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 3rem 3.5rem;
 }
 
-.slidev-layout a {
-  color: var(--irl-link);
-}
+.slidev-layout a { color: var(--brand); }
 
-/* Переопределяем seriph: заголовки без засечек */
+/* --- Типографика -------------------------------------------------- */
+
 .slidev-layout h1,
 .slidev-layout h2,
-.slidev-layout h3,
-.slidev-layout h4,
-.slidev-layout h5,
-.slidev-layout h6 {
+.slidev-layout h3 {
   font-family: 'Lexend Deca', var(--slidev-font-sans), ui-sans-serif, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--irl-heading);
-}
-
-.slidev-layout h1 {
+  color: var(--paper);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
   font-weight: 800;
+  margin: 0;
 }
 
-/* Семантические утилиты для контента */
-.irl-accent { color: var(--irl-accent); }
-.irl-cool   { color: var(--irl-cool); }
-.irl-warm   { color: var(--irl-warm); }
-.irl-warn   { color: var(--irl-warn); }
-.irl-muted  { color: var(--irl-muted); }
-
-/* Бейдж конфы на титуле */
-.irl-badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  background: #f644d1;
-  color: #010a12;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* Display: заголовок-высказывание. Левый край, без подсветки слов. */
+.d1 {
+  font-family: 'Lexend Deca', var(--slidev-font-sans), ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-size: 5.25rem;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+  text-wrap: balance;
 }
 
-/* Карточка — для сеток «сценарий / приём / правило» */
-.irl-card {
-  border: 1px solid color-mix(in srgb, var(--irl-fg) 14%, transparent);
-  border-radius: 0.75rem;
-  padding: 0.9rem 1.1rem;
-  background: color-mix(in srgb, var(--irl-fg) 4%, transparent);
+.d2 {
+  font-family: 'Lexend Deca', var(--slidev-font-sans), ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--paper);
 }
 
-/* Акцентная рамка карточки — для квадрантов матрицы */
-.irl-card-accent { border-color: color-mix(in srgb, var(--irl-accent) 55%, transparent); }
-.irl-card-cool   { border-color: color-mix(in srgb, var(--irl-cool) 55%, transparent); }
-.irl-card-warm   { border-color: color-mix(in srgb, var(--irl-warm) 55%, transparent); }
-.irl-card-warn   { border-color: color-mix(in srgb, var(--irl-warn) 55%, transparent); }
+/* Подпись: моноширинный, строчными, приглушённый. Никаких капслоков. */
+.lede {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--mute);
+  max-width: 46ch;
+}
 
-/* Номер слайда справа внизу */
-.slidev-page-no {
+.lede-w { max-width: 62ch; }
+
+/* Голая цифра — вторая и последняя вещь, которой можно быть оранжевой */
+.num {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 6.5rem;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.num-sm {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 1rem;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+/* --- Опись: то, что отдано. Растёт от слайда к слайду. ------------- */
+
+.tally {
   position: absolute;
-  right: 1rem;
-  bottom: 0.75rem;
+  left: 3.5rem;
+  bottom: 1.6rem;
   font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
   font-size: 0.95rem;
-  color: var(--irl-ui);
-  opacity: 0.85;
+  letter-spacing: 0.01em;
+  color: var(--dim);
+  z-index: 15;
+}
+
+.tally::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -0.75rem;
+  width: 3rem;
+  height: 1px;
+  background: var(--brand);
+}
+
+/* последнее отданное — единственное яркое слово в строке */
+.tally b {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* --- Уроборос: фраза, замкнутая сама на себя ----------------------- */
+
+.ouro {
+  width: 23rem;
+  height: 23rem;
+}
+
+.ouro text {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 25px;
+  letter-spacing: 0.055em;
+  fill: var(--brand);
+}
+
+/* Буллет, после которого ничего нет. Форма слайда выводов без выводов. */
+.bullet {
+  display: flex;
+  align-items: center;
+  height: 1.7rem;
+}
+
+.bullet::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+/* --- Панчлайны во весь кадр ---------------------------------------- */
+
+.shout {
+  font-family: 'Lexend Deca', var(--slidev-font-sans), ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-size: 7rem;
+  line-height: 1.0;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.shout-xl { font-size: 9.5rem; }
+.shout-brand { color: var(--brand); }
+
+/* --- Эндпоинт: сырой факт, показываем как есть --------------------- */
+
+.endpoint {
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--brand);
+  border-bottom: 2px solid color-mix(in srgb, var(--brand) 40%, transparent);
+  padding-bottom: 0.3rem;
+}
+
+/* --- Портрет ------------------------------------------------------- */
+
+.mug {
+  border-radius: 9999px;
+  object-fit: cover;
+  outline: 3px dashed var(--brand);
+  outline-offset: 10px;
+}
+
+/* --- Бейдж клуба на титуле ----------------------------------------- */
+
+.badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 0.95rem;
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+
+/* --- Номер слайда --------------------------------------------------- */
+
+.slidev-page-no {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.6rem;
+  font-family: 'IBM Plex Mono', var(--slidev-font-mono), monospace;
+  font-size: 0.95rem;
+  color: var(--dim);
   z-index: 20;
 }
